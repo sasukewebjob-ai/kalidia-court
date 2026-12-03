@@ -82,10 +82,8 @@ def main():
             check(f'layout {layout_id} keeps participants', 'courts.flatMap(c=>c.pids).length===2 && courts.every(c=>c.pids.every(pid=>findPerson(pid).courtId===c.id))')
         page.evaluate('swapCourts()')
         check('court swap maintains assignment references', 'courts.every(c=>c.pids.every(pid=>findPerson(pid).courtId===c.id))')
-        page.evaluate("addTournamentPair(people[0].id,people[1].id); applyTournamentPairs();")
-        check('tournament pair apply', 'courts.reduce((n,c)=>n+c.pairs.length,0)===1')
-        page.evaluate('releaseTournamentPairs()')
-        check('tournament pair release', 'courts.every(c=>c.pairs.length===0)')
+        # 大会ペアの欄は 2026-12-03 に外した（運用をやめた）
+        check('tournament pair section removed', "!document.getElementById('tpSection') && typeof applyTournamentPairs === 'undefined' && typeof tournamentPairs === 'undefined'")
 
         # ── 面の配置（上段 C D ／ 下段 A B）とレイアウト ──
         helpers = '''() => {
@@ -220,9 +218,10 @@ def main():
         page.wait_for_function("[...document.querySelectorAll('.toast')].some(t=>t.textContent.includes('バックアップファイルではありません'))")
         check('invalid backup preserves current data', 'snapshot()===window.beforeImport')
         page.on('dialog', lambda dialog: dialog.accept())
-        page.evaluate("window.backupData={app:'kalidia-court',state:JSON.parse(snapshot()),tournament:{tournamentName:'Test',tournamentPairs:[]}}; resetAll(); importBackup(new File([JSON.stringify(window.backupData)],'good.json'))")
-        page.wait_for_function("tournamentName==='Test'")
-        check('valid backup restores data', 'courts[0].pids.length===1')
+        # 大会ペアが入った以前の形のバックアップも読み込める（大会ペアは無視する）
+        page.evaluate("localStorage.removeItem('badminton_tournament_pairs_v1'); window.backupData={app:'kalidia-court',state:JSON.parse(snapshot()),tournament:{tournamentName:'Test',tournamentPairs:[{id:'tp1',pidA:people[0].id,pidB:people[1].id}]}}; resetAll(); importBackup(new File([JSON.stringify(window.backupData)],'good.json'))")
+        page.wait_for_function("courts[0].pids.length===1")
+        check('valid backup restores data', "courts[0].pids.length===1 && localStorage.getItem('badminton_tournament_pairs_v1')===null")
 
         page.evaluate("window.open=()=>null; window.capturedBackup=null; downloadBackup=(blob)=>blob.text().then(text=>window.capturedBackup=JSON.parse(text)); window.realStorageSet=Storage.prototype.setItem; Storage.prototype.setItem=()=>{throw new Error('quota test')}; assign(people[1].id,'c0'); render(); exportBackup();")
         page.wait_for_function('window.capturedBackup !== null')

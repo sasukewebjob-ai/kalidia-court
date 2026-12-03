@@ -352,277 +352,6 @@
             opacity: .35;
         }
 
-        /* ── Tournament pair section ── */
-        .tp-section {
-            border: 1px solid #fed7aa;
-            border-radius: 12px;
-            background: #fff7ed;
-            margin-top: 4px;
-            overflow: hidden;
-        }
-
-        .tp-summary {
-            list-style: none;
-            cursor: pointer;
-            padding: 10px 14px;
-            font-size: 13px;
-            font-weight: 700;
-            color: #b45309;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            min-height: 48px;
-            background: linear-gradient(135deg, #fef3c7, #fff7ed);
-            border-bottom: 1px solid transparent;
-            transition: background .15s;
-            user-select: none;
-        }
-
-        .tp-section[open] .tp-summary {
-            border-bottom-color: #fed7aa;
-        }
-
-        .tp-summary:hover,
-        .tp-summary:active {
-            background: linear-gradient(135deg, #fde68a, #fef3c7);
-        }
-
-        .tp-summary::-webkit-details-marker { display: none; }
-
-        .tp-summary-handle {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 28px;
-            height: 4px;
-            background: #d97706;
-            border-radius: 2px;
-            opacity: .5;
-            flex-shrink: 0;
-        }
-
-        .tp-summary-arrow {
-            margin-left: auto;
-            font-size: 11px;
-            color: #b45309;
-            transition: transform .2s;
-            min-width: 20px;
-            text-align: center;
-        }
-
-        .tp-section[open] .tp-summary-arrow {
-            transform: rotate(180deg);
-        }
-
-        .tp-summary-label {
-            flex-shrink: 1;
-            min-width: 0;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-
-        .tp-edit-name {
-            min-width: 32px;
-            min-height: 32px;
-            border: none;
-            background: transparent;
-            color: #b45309;
-            font-size: 13px;
-            cursor: pointer;
-            border-radius: 6px;
-            padding: 4px;
-            flex-shrink: 0;
-        }
-
-        .tp-edit-name:hover {
-            background: #fed7aa;
-        }
-
-        .tp-count {
-            font-size: 10px;
-            font-weight: 700;
-            color: #b45309;
-            background: #fed7aa;
-            padding: 2px 8px;
-            border-radius: 10px;
-        }
-
-        .tp-body {
-            padding: 8px 12px 12px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            border-top: 1px solid #fed7aa;
-        }
-
-        .tp-list {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-            max-height: 180px;
-            overflow-y: auto;
-        }
-
-        .tp-list:empty::after {
-            content: 'まだ大会ペアが登録されていません';
-            font-size: 10px;
-            color: var(--muted);
-            padding: 4px 0;
-        }
-
-        .tp-item {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            padding: 6px 8px;
-            background: #fff;
-            border: 1px solid #fed7aa;
-            border-radius: 6px;
-            font-size: 11px;
-        }
-
-        .tp-item-names {
-            flex: 1;
-            font-weight: 500;
-            color: var(--text);
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            flex-wrap: wrap;
-        }
-
-        .tp-badge {
-            display: inline-block;
-            background: #fef3c7;
-            color: #b45309;
-            border: 1px solid #f59e0b;
-            border-radius: 8px;
-            padding: 1px 7px;
-            font-size: 10px;
-            font-weight: 700;
-            white-space: nowrap;
-        }
-
-        .tp-label-input {
-            flex: 1;
-            min-height: 36px;
-            padding: 4px 8px;
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            background: #fff;
-            font-size: 11px;
-            font-family: inherit;
-            color: var(--text);
-            min-width: 0;
-        }
-
-        .tp-label-input:focus {
-            outline: none;
-            border-color: #f59e0b;
-        }
-
-        .tp-del {
-            min-width: 44px;
-            min-height: 44px;
-            width: 44px;
-            height: 44px;
-            border: none;
-            background: transparent;
-            color: var(--red);
-            cursor: pointer;
-            font-size: 14px;
-            font-weight: 700;
-            border-radius: 6px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: -10px -8px -10px 0;
-        }
-
-        .tp-del:hover {
-            background: #fee2e2;
-        }
-
-        .tp-add {
-            display: flex;
-            gap: 4px;
-            align-items: stretch;
-        }
-
-        .tp-sel {
-            flex: 1;
-            min-height: 36px;
-            padding: 4px 6px;
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            background: #fff;
-            font-size: 11px;
-            font-family: inherit;
-            color: var(--text);
-            min-width: 0;
-        }
-
-        .tp-add-btn {
-            min-width: 44px;
-            min-height: 36px;
-            padding: 4px 10px;
-            border: 1px solid #f59e0b;
-            background: #fef3c7;
-            color: #b45309;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 14px;
-            font-weight: 900;
-            font-family: inherit;
-        }
-
-        .tp-add-btn:active {
-            background: #f59e0b;
-            color: #fff;
-        }
-
-        .tp-actions {
-            display: flex;
-            gap: 6px;
-        }
-
-        .tp-apply {
-            flex: 1;
-            min-height: 44px;
-            padding: 8px 10px;
-            border: 1px solid #f59e0b;
-            background: linear-gradient(135deg, #f59e0b, #d97706);
-            color: #fff;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 12px;
-            font-weight: 700;
-            font-family: inherit;
-        }
-
-        .tp-apply:active {
-            transform: translateY(1px);
-            box-shadow: inset 0 2px 4px rgba(0,0,0,.15);
-        }
-
-        .tp-release {
-            min-height: 44px;
-            min-width: 60px;
-            padding: 8px 10px;
-            border: 1px solid #fed7aa;
-            background: #fff;
-            color: #b45309;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 11px;
-            font-family: inherit;
-        }
-
-        .tp-release:active {
-            background: #fef3c7;
-        }
-
         /* ── Data management section ── */
         .dm-section {
             border: 1px solid var(--border);
@@ -1859,28 +1588,6 @@
             <div class="variant-bar" id="variantBar" hidden></div>
             <div class="grid" id="grid"></div>
 
-            <!-- Tournament pair section（コート割の下に配置） -->
-            <details class="tp-section" id="tpSection">
-                <summary class="tp-summary">
-                    <span class="tp-summary-handle"></span>
-                    <span class="tp-summary-label" id="tpTitle">🏆 大会ペア</span>
-                    <button class="tp-edit-name" id="tpEditNameBtn" title="大会名を編集">✏️</button>
-                    <span class="tp-count" id="tpCount">0組</span>
-                    <span class="tp-summary-arrow">▼</span>
-                </summary>
-                <div class="tp-body">
-                    <div class="tp-list" id="tpList"></div>
-                    <div class="tp-add">
-                        <select class="tp-sel" id="tpSelA"><option value="">選手A</option></select>
-                        <select class="tp-sel" id="tpSelB"><option value="">選手B</option></select>
-                        <button class="tp-add-btn" id="tpAddBtn">+</button>
-                    </div>
-                    <div class="tp-actions">
-                        <button class="tp-apply" id="tpApplyBtn">🏆 大会ペアを適用</button>
-                        <button class="tp-release" id="tpReleaseBtn" title="出場中の大会ペアをすべて解除">解除</button>
-                    </div>
-                </div>
-            </details>
 
             <!-- Data management section -->
             <details class="dm-section" id="dmSection">
@@ -1969,10 +1676,7 @@
         let sel = [];       // selected person ids for tap-assign (multiple)
         let pairSel = null; // selected person id for pairing (within court)
         let lastVariant = {}; // 種類ごとに最後に選んだ位置 {'1+3': '1+3-A', ...}（次回その種類を押したときの初期値）
-        let tournamentPairs = []; // [{id, pidA, pidB}] シーズン中ずっと永続
-        let tournamentName = ''; // 大会名（任意）
         const STORAGE_KEY = 'badminton_court_state_v1';
-        const TOURNAMENT_KEY = 'badminton_tournament_pairs_v1';
         let saveFailureNotified = false;
 
         function initState() {
@@ -2315,199 +2019,8 @@
                     localStorage.setItem(STORAGE_KEY, JSON.stringify(savedState));
                 }
 
-                const rawTp = localStorage.getItem(TOURNAMENT_KEY);
-                if (rawTp) {
-                    const t = JSON.parse(rawTp);
-                    if (t && Array.isArray(t.tournamentPairs) &&
-                        t.tournamentPairs.some(tp => tp && (oldIdRe.test(tp.pidA) || oldIdRe.test(tp.pidB)))) {
-                        t.tournamentPairs.forEach(tp => {
-                            if (!tp) return;
-                            tp.pidA = remap(tp.pidA);
-                            tp.pidB = remap(tp.pidB);
-                        });
-                        localStorage.setItem(TOURNAMENT_KEY, JSON.stringify(t));
-                    }
-                }
             } catch (err) {
                 console.error('ID migration failed:', err);
-            }
-        }
-
-        // ── 大会ペア（シーズン永続） ──────────────────────────
-        function saveTournamentPairs() {
-            try {
-                localStorage.setItem(TOURNAMENT_KEY, JSON.stringify({ version: 1, tournamentName, tournamentPairs }));
-                return true;
-            } catch (err) {
-                console.error('TournamentPairs save failed:', err);
-                return false;
-            }
-        }
-
-        function loadTournamentPairs() {
-            try {
-                const raw = localStorage.getItem(TOURNAMENT_KEY);
-                if (!raw) return false;
-                const saved = JSON.parse(raw);
-                if (!saved || !Array.isArray(saved.tournamentPairs)) return false;
-                tournamentName = typeof saved.tournamentName === 'string' ? saved.tournamentName : '';
-                tournamentPairs = saved.tournamentPairs
-                    .filter(tp => tp && typeof tp.pidA === 'string' && typeof tp.pidB === 'string' && tp.pidA !== tp.pidB)
-                    .map(tp => ({
-                        id: typeof tp.id === 'string' ? tp.id : ('tp' + Math.random().toString(36).slice(2, 8)),
-                        pidA: tp.pidA,
-                        pidB: tp.pidB
-                    }));
-                return true;
-            } catch (err) {
-                console.error('TournamentPairs load failed:', err);
-                return false;
-            }
-        }
-
-        function setTournamentName(name) {
-            tournamentName = (name || '').trim().slice(0, 30);
-            saveTournamentPairs();
-            renderTournamentPairs();
-        }
-
-        function addTournamentPair(pidA, pidB) {
-            if (!pidA || !pidB || pidA === pidB) {
-                toast('同じ選手はペアにできません。');
-                return false;
-            }
-            const pA = people.find(p => p.id === pidA);
-            const pB = people.find(p => p.id === pidB);
-            if (!pA || !pB) {
-                toast('選手が見つかりません。');
-                return false;
-            }
-            const dup = tournamentPairs.some(tp =>
-                (tp.pidA === pidA && tp.pidB === pidB) ||
-                (tp.pidA === pidB && tp.pidB === pidA)
-            );
-            if (dup) {
-                toast('すでに登録済みのペアです。');
-                return false;
-            }
-            const conflict = tournamentPairs.find(tp =>
-                tp.pidA === pidA || tp.pidB === pidA || tp.pidA === pidB || tp.pidB === pidB
-            );
-            if (conflict) {
-                const cA = findPerson(conflict.pidA);
-                const cB = findPerson(conflict.pidB);
-                toast(`${cA ? cA.name : '?'} - ${cB ? cB.name : '?'} のペアと重複しています。先に解除してください。`);
-                return false;
-            }
-            tournamentPairs.push({
-                id: 'tp' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
-                pidA, pidB
-            });
-            saveTournamentPairs();
-            renderTournamentPairs();
-            toast(`🏆 ${pA.name} - ${pB.name} を大会ペアに追加`);
-            return true;
-        }
-
-        function removeTournamentPair(tpId) {
-            const before = tournamentPairs.length;
-            tournamentPairs = tournamentPairs.filter(tp => tp.id !== tpId);
-            if (tournamentPairs.length !== before) {
-                saveTournamentPairs();
-                renderTournamentPairs();
-            }
-        }
-
-        function applyTournamentPairs() {
-            if (tournamentPairs.length === 0) {
-                toast('大会ペアが登録されていません。');
-                return;
-            }
-            pushHistory();
-            let applied = 0, skippedAbsent = 0, skippedNoSpace = 0;
-
-            for (const tp of tournamentPairs) {
-                const pA = people.find(p => p.id === tp.pidA);
-                const pB = people.find(p => p.id === tp.pidB);
-                if (!pA || !pB) continue;
-
-                // 欠席者を含むペアは完全スキップ（出席している片方は通常メンバーとして残す）
-                if (pA.absent || pB.absent) {
-                    skippedAbsent++;
-                    continue;
-                }
-
-                // 配置先コートを決定
-                let targetCourt = null;
-                if (pA.courtId && pA.courtId === pB.courtId) {
-                    targetCourt = courts.find(c => c.id === pA.courtId);
-                } else if (pA.courtId && !pB.courtId) {
-                    targetCourt = courts.find(c => c.id === pA.courtId);
-                } else if (pB.courtId && !pA.courtId) {
-                    targetCourt = courts.find(c => c.id === pB.courtId);
-                } else if (pA.courtId && pB.courtId) {
-                    const cA = courts.find(c => c.id === pA.courtId);
-                    const cB = courts.find(c => c.id === pB.courtId);
-                    targetCourt = cA.pids.length <= cB.pids.length ? cA : cB;
-                } else {
-                    // 両方プール → 空きが最大のコートへ
-                    targetCourt = courts.reduce((best, c) => {
-                        const space = c.max - c.pids.length;
-                        if (!best) return c;
-                        const bestSpace = best.max - best.pids.length;
-                        return space > bestSpace ? c : best;
-                    }, null);
-                }
-
-                if (!targetCourt) {
-                    skippedNoSpace++;
-                    continue;
-                }
-
-                // 既存配置・ペアから両者を一旦剥がす
-                courts.forEach(c => {
-                    c.pids = c.pids.filter(id => id !== pA.id && id !== pB.id);
-                    c.pairs = c.pairs.filter(pair => !pair.includes(pA.id) && !pair.includes(pB.id));
-                });
-
-                // targetCourt に配置 + ペア登録
-                targetCourt.pids.push(pA.id, pB.id);
-                pA.courtId = targetCourt.id;
-                pB.courtId = targetCourt.id;
-                targetCourt.pairs.push([pA.id, pB.id]);
-                applied++;
-            }
-
-            render();
-
-            let msg = `🏆 大会ペア ${applied}組を適用`;
-            const notes = [];
-            if (skippedAbsent > 0) notes.push(`欠席で${skippedAbsent}組スキップ`);
-            if (skippedNoSpace > 0) notes.push(`空き不足で${skippedNoSpace}組スキップ`);
-            if (notes.length) msg += `（${notes.join('、')}）`;
-            toast(msg);
-        }
-
-        function releaseTournamentPairs() {
-            const snap = snapshot();
-            let removed = 0;
-            courts.forEach(c => {
-                const before = c.pairs.length;
-                c.pairs = c.pairs.filter(pair => {
-                    const isTP = tournamentPairs.some(tp =>
-                        (tp.pidA === pair[0] && tp.pidB === pair[1]) ||
-                        (tp.pidA === pair[1] && tp.pidB === pair[0])
-                    );
-                    return !isTP;
-                });
-                removed += before - c.pairs.length;
-            });
-            if (removed > 0) {
-                pushHistory(snap);
-                render();
-                toast(`🏆 大会ペア ${removed}組を解除しました`);
-            } else {
-                toast('解除する大会ペアがありません。');
             }
         }
 
@@ -2701,65 +2214,7 @@
         }
 
         // ── RENDER ────────────────────────────────────────────
-        function render() { renderPool(); renderAbsent(); renderCourts(); updateLayoutControls(); renderStats(); renderGuests(); renderTournamentPairs(); updateAssignBar(); saveState(); }
-
-        function renderTournamentPairs() {
-            const list = document.getElementById('tpList');
-            const count = document.getElementById('tpCount');
-            const selA = document.getElementById('tpSelA');
-            const selB = document.getElementById('tpSelB');
-            const title = document.getElementById('tpTitle');
-            if (!list || !count || !selA || !selB) return;
-
-            // セクションタイトル
-            if (title) {
-                title.textContent = tournamentName ? `🏆 ${tournamentName}ペア` : '🏆 大会ペア';
-            }
-
-            // 一覧
-            list.innerHTML = '';
-            tournamentPairs.forEach(tp => {
-                const pA = findPerson(tp.pidA);
-                const pB = findPerson(tp.pidB);
-                const item = document.createElement('div');
-                item.className = 'tp-item';
-                const absentMark = (pA && pA.absent) || (pB && pB.absent) ? ' 🚫' : '';
-                const names = document.createElement('div');
-                names.className = 'tp-item-names';
-                names.textContent = `${pA ? pA.name : '?'} ⇆ ${pB ? pB.name : '?'}${absentMark}`;
-                item.appendChild(names);
-                const del = document.createElement('button');
-                del.className = 'tp-del';
-                del.textContent = '×';
-                del.title = 'このペアを削除';
-                del.addEventListener('click', e => {
-                    e.stopPropagation();
-                    removeTournamentPair(tp.id);
-                });
-                item.appendChild(del);
-                list.appendChild(item);
-            });
-            count.textContent = `${tournamentPairs.length}組`;
-
-            // ドロップダウン更新（既登録者は除外して重複登録を防ぐ）
-            const usedPids = new Set();
-            tournamentPairs.forEach(tp => { usedPids.add(tp.pidA); usedPids.add(tp.pidB); });
-
-            const prevA = selA.value;
-            const prevB = selB.value;
-            const buildOptions = (placeholder) => {
-                const opts = [`<option value="">${placeholder}</option>`];
-                people.forEach(p => {
-                    if (usedPids.has(p.id)) return;
-                    opts.push(`<option value="${p.id}">${p.name}（${p.gender === 'male' ? '男' : '女'}）</option>`);
-                });
-                return opts.join('');
-            };
-            selA.innerHTML = buildOptions('選手A');
-            selB.innerHTML = buildOptions('選手B');
-            if (!usedPids.has(prevA)) selA.value = prevA;
-            if (!usedPids.has(prevB)) selB.value = prevB;
-        }
+        function render() { renderPool(); renderAbsent(); renderCourts(); updateLayoutControls(); renderStats(); renderGuests(); updateAssignBar(); saveState(); }
 
         function renderStats() {
             const assigned = courts.reduce((s, c) => s + c.pids.length, 0);
@@ -3069,7 +2524,7 @@
             updateAssignBar();
         }
 
-        // 選択バーが下部コンテンツ（大会ペア・データ管理）を覛わないよう本体に余白を確保
+        // 選択バーが下部コンテンツ（データ管理）を覛わないよう本体に余白を確保
         function syncAssignBarSpace() {
             const bar = document.getElementById('assignBar');
             if (!bar) return;
@@ -3639,15 +3094,13 @@
 
         function exportBackup() {
             saveState();
-            saveTournamentPairs();
             const state = { version: 2, savedAt: new Date().toISOString(), people, guests, courts, lastVariant };
-            const tournament = { version: 1, tournamentName, tournamentPairs };
+            // 大会ペアの欄は 2026-12-03 に外した（運用をやめた）。バックアップにも入れない
             const data = {
                 app: 'kalidia-court',
                 version: 1,
                 exportedAt: new Date().toISOString(),
-                state,
-                tournament
+                state
             };
             const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
             const fname = 'court_backup_' + new Date().toISOString().slice(0, 10) + '.json';
@@ -3682,30 +3135,25 @@
             reader.onload = () => {
                 try {
                     const data = JSON.parse(reader.result);
-                    if (!data || data.app !== 'kalidia-court' || !isValidSavedState(data.state) ||
-                        (data.tournament && !Array.isArray(data.tournament.tournamentPairs))) {
+                    // 以前のバックアップに入っている大会ペア（data.tournament）は読まない（2026-12-03 に大会ペアの欄を外した）
+                    if (!data || data.app !== 'kalidia-court' || !isValidSavedState(data.state)) {
                         toast('このアプリのバックアップファイルではありません。');
                         return;
                     }
-                    if (!confirm('現在のコート割・大会ペアをバックアップの内容で上書きします。よろしいですか？')) return;
+                    if (!confirm('現在のコート割をバックアップの内容で上書きします。よろしいですか？')) return;
                     const previousState = localStorage.getItem(STORAGE_KEY);
-                    const previousTournament = localStorage.getItem(TOURNAMENT_KEY);
                     try {
                         localStorage.setItem(STORAGE_KEY, JSON.stringify(data.state));
-                        localStorage.setItem(TOURNAMENT_KEY, JSON.stringify(data.tournament || { tournamentName: '', tournamentPairs: [] }));
                     } catch (err) {
                         try {
                             if (previousState === null) localStorage.removeItem(STORAGE_KEY);
                             else localStorage.setItem(STORAGE_KEY, previousState);
-                            if (previousTournament === null) localStorage.removeItem(TOURNAMENT_KEY);
-                            else localStorage.setItem(TOURNAMENT_KEY, previousTournament);
                         } catch { }
                         throw err;
                     }
                     undoStack = [];
                     initState();
                     migrateStorageIds();
-                    loadTournamentPairs();
                     loadState();
                     render();
                     toast('⬆ バックアップを復元しました');
@@ -3768,48 +3216,12 @@
             });
         }
 
-        // ── 大会ペアUI イベントバインド ───────────────────────
-        function bindTournamentPairUI() {
-            const addBtn = document.getElementById('tpAddBtn');
-            const applyBtn = document.getElementById('tpApplyBtn');
-            const releaseBtn = document.getElementById('tpReleaseBtn');
-            const selA = document.getElementById('tpSelA');
-            const selB = document.getElementById('tpSelB');
-            if (!addBtn || !applyBtn || !releaseBtn || !selA || !selB) return;
-
-            addBtn.addEventListener('click', () => {
-                const a = selA.value;
-                const b = selB.value;
-                if (!a || !b) {
-                    toast('選手Aと選手Bを両方選んでください。');
-                    return;
-                }
-                addTournamentPair(a, b);
-            });
-
-            applyBtn.addEventListener('click', applyTournamentPairs);
-            releaseBtn.addEventListener('click', releaseTournamentPairs);
-
-            // 大会名編集ボタン（summaryクリックでdetails開閉が走らないようstopPropagation）
-            const editNameBtn = document.getElementById('tpEditNameBtn');
-            if (editNameBtn) {
-                editNameBtn.addEventListener('click', e => {
-                    e.stopPropagation();
-                    e.preventDefault();
-                    const next = prompt('大会名を入力（空欄でクリア）:', tournamentName || '');
-                    if (next !== null) setTournamentName(next);
-                });
-            }
-        }
-
         // ── START ──────────────────────────────────────────────
         initState();
         migrateStorageIds();
-        loadTournamentPairs();
         if (loadState()) {
             toast('前回保存したコート割を復元しました。');
         }
-        bindTournamentPairUI();
         bindBackupUI();
         bindCourtHandle();
         render();
